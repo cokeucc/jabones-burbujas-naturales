@@ -9,6 +9,7 @@ export default function CartDrawer() {
     total = 0,
     removeFromCart = () => {},
     clearCart = () => {},
+    changeQuantity = () => {},
     isOpen = false,
     setIsOpen = () => {},
   } = useCart() || {};
@@ -17,10 +18,8 @@ export default function CartDrawer() {
 
   if (!isOpen) return null;
 
-  // --- eliminar un item (si es el último, cerrar drawer) ---
   const handleRemove = (id) => {
     if (cart.length === 1) {
-      // si es el único elemento, quitarlo y cerrar el carrito
       removeFromCart(id);
       setIsOpen(false);
     } else {
@@ -28,7 +27,6 @@ export default function CartDrawer() {
     }
   };
 
-  // --- confirmar y vaciar (ya cierra) ---
   const handleConfirmVaciar = () => {
     setShowConfirm(false);
     clearCart();
@@ -40,7 +38,6 @@ export default function CartDrawer() {
     setShowConfirm(true);
   };
 
-  // --- comprar: abrir WhatsApp, vaciar carrito y cerrar drawer ---
   const handleComprar = () => {
     if (cart.length === 0) {
       alert("Tu carrito está vacío 🛒");
@@ -48,31 +45,32 @@ export default function CartDrawer() {
     }
 
     const lineas = cart.map(
-      (p) => `• ${p.nombre} x${p.cantidad} — $${(p.precio * p.cantidad).toLocaleString()}`
+      (p) =>
+        `• ${p.nombre} x${p.cantidad} — $${(
+          p.precio * p.cantidad
+        ).toLocaleString()}`
     );
 
     const mensaje = encodeURIComponent(
-      `Hola 👋\nQuiero comprar estos productos:\n\n${lineas.join(
+      `Hola 👋\nQuiero solicitar estos productos:\n\n${lineas.join(
         "\n"
       )}\n\nTotal: $${total.toLocaleString()}\n\nPor favor, indícame cómo proceder con el pago y envío.`
     );
 
-    // abrir WhatsApp
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${mensaje}`, "_blank");
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${mensaje}`;
 
-    // vaciar carrito y cerrar drawer para que el header muestre 0
-    clearCart();
+    window.open(url, "_blank", "noopener,noreferrer");
+
     setIsOpen(false);
+    clearCart();
   };
 
   return (
     <>
-      {/* Fondo semi-transparente */}
       <div
         className="fixed inset-0 bg-black/40 flex justify-end z-50"
         onClick={() => setIsOpen(false)}
       >
-        {/* Drawer */}
         <div
           className="bg-white w-80 h-full shadow-lg p-4 flex flex-col"
           onClick={(e) => e.stopPropagation()}
@@ -88,39 +86,86 @@ export default function CartDrawer() {
             </button>
           </div>
 
-          {/* Contenido */}
           {cart.length === 0 ? (
             <p className="text-gray-500 flex-grow flex items-center justify-center">
               El carrito está vacío
             </p>
           ) : (
-            <div className="flex-grow overflow-y-auto space-y-3">
-              {cart.map((item) => (
-                <div key={item.id} className="flex justify-between items-center border-b pb-2">
-                  <div>
-                    <p className="font-medium text-sm">{item.nombre}</p>
-                    <p className="text-gray-500 text-xs">
-                      {item.cantidad} × ${item.precio.toLocaleString()}
-                    </p>
+            <div className="flex-grow overflow-y-auto space-y-4 pr-2">
+              {cart.map((item) => {
+                const qty = Number(item.cantidad) || 1;
+                const price = Number(item.precio) || 0;
+
+                return (
+                  <div key={item.id} className="border-b pb-3">
+                    <div className="flex justify-between items-start gap-2">
+                      <div className="pr-2 min-w-0">
+                        <p className="font-medium text-sm truncate">
+                          {item.nombre}
+                        </p>
+                        <p className="text-gray-500 text-xs mt-1">
+                          {qty} × ${price.toLocaleString()}
+                        </p>
+                      </div>
+
+                      <div className="flex flex-col items-end gap-1 shrink-0">
+                        <p className="text-sm font-semibold">
+                          ${(price * qty).toLocaleString()}
+                        </p>
+                        <button
+                          onClick={() => handleRemove(item.id)}
+                          className="text-red-500 hover:text-red-700 text-xs"
+                          aria-label={`Quitar ${item.nombre}`}
+                        >
+                          Quitar
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="mt-3 flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => changeQuantity(item.id, -1)}
+                          className="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 active:bg-gray-300 text-gray-700 font-bold flex items-center justify-center"
+                          aria-label={
+                            qty <= 1
+                              ? `Quitar ${item.nombre}`
+                              : `Disminuir cantidad de ${item.nombre}`
+                          }
+                          title={qty <= 1 ? "Quitar" : "Disminuir"}
+                        >
+                          –
+                        </button>
+
+                        <span
+                          className="min-w-[28px] text-center font-semibold"
+                          aria-label={`Cantidad: ${qty}`}
+                        >
+                          {qty}
+                        </span>
+
+                        <button
+                          type="button"
+                          onClick={() => changeQuantity(item.id, +1)}
+                          className="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 active:bg-gray-300 text-gray-700 font-bold flex items-center justify-center"
+                          aria-label={`Aumentar cantidad de ${item.nombre}`}
+                          title="Aumentar"
+                        >
+                          +
+                        </button>
+                      </div>
+
+                      <span className="text-xs text-gray-500">
+                        Subtotal: ${(price * qty).toLocaleString()}
+                      </span>
+                    </div>
                   </div>
-                  <div className="flex flex-col items-end gap-1">
-                    <p className="text-sm font-semibold">
-                      ${(item.precio * item.cantidad).toLocaleString()}
-                    </p>
-                    <button
-                      onClick={() => handleRemove(item.id)}
-                      className="text-red-500 hover:text-red-700 text-xs"
-                      aria-label={`Quitar ${item.nombre}`}
-                    >
-                      Quitar
-                    </button>
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           )}
 
-          {/* Total y acciones — solo si hay items */}
           {cart.length > 0 && (
             <div className="mt-4 border-t pt-4 space-y-2">
               <div className="flex justify-between font-semibold text-pink-700">
@@ -132,7 +177,7 @@ export default function CartDrawer() {
                 onClick={handleComprar}
                 className="w-full bg-green-500 text-white py-2 rounded hover:bg-green-600 transition"
               >
-                Comprar
+                Enviar solicitud por WhatsApp
               </button>
 
               <button
@@ -146,11 +191,12 @@ export default function CartDrawer() {
         </div>
       </div>
 
-      {/* Modal de confirmación */}
       {showConfirm && (
         <div className="fixed inset-0 flex items-center justify-center bg-black/40 z-[9999]">
           <div className="bg-white p-6 rounded-2xl shadow-xl text-center w-80 mx-4">
-            <p className="text-gray-800 text-lg mb-4">¿Seguro que deseas vaciar el carrito?</p>
+            <p className="text-gray-800 text-lg mb-4">
+              ¿Seguro que deseas vaciar el carrito?
+            </p>
             <div className="flex justify-center gap-3">
               <button
                 onClick={() => setShowConfirm(false)}
