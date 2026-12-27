@@ -186,7 +186,7 @@ function App() {
 
         <div
           ref={referencia}
-          className="flex overflow-x-auto gap-6 scroll-smooth no-scrollbar snap-x snap-mandatory pb-4"
+          className="flex overflow-x-auto gap-6 scroll-smooth no-scrollbar snap-x snap-mandatory pb-4 px-[calc((100%-280px)/2)] sm:px-0"
         >
           {data.map((p) => (
             <div
