@@ -100,7 +100,7 @@ export default function ProductModal({ producto, onClose }) {
           <div className="w-full md:w-1/2 p-6">
             <h2 className="text-2xl font-bold text-pink-700 mb-2">{producto.nombre}</h2>
             
-            <p className="text-xl text-pink-600 font-semibold mb-4">${producto.precio.toLocaleString()}</p>
+            <p className="text-xl text-pink-600 font-semibold mb-4">${producto.precio.toLocaleString("es-CL")}</p>
             
             <p className="text-gray-600 mb-6 text-sm leading-relaxed">
               {producto.descripcion || defaultDescription}

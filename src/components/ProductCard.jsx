@@ -62,7 +62,7 @@ export default function ProductCard({ producto }) {
 
             <div className="mt-1 flex items-center justify-center gap-3">
               <span className="text-sm text-rose-600 font-semibold">
-                ${producto.precio.toLocaleString()}
+                ${producto.precio.toLocaleString("es-CL")}
               </span>
 
               <button

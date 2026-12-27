@@ -48,13 +48,13 @@ export default function CartDrawer() {
       (p) =>
         `• ${p.nombre} x${p.cantidad} — $${(
           p.precio * p.cantidad
-        ).toLocaleString()}`
+        ).toLocaleString("es-CL")}`
     );
 
     const mensaje = encodeURIComponent(
       `Hola 👋\nQuiero solicitar estos productos:\n\n${lineas.join(
         "\n"
-      )}\n\nTotal: $${total.toLocaleString()}\n\nPor favor, indícame cómo proceder con el pago y envío.`
+      )}\n\nTotal: $${total.toLocaleString("es-CL")}\n\nPor favor, indícame cómo proceder con el pago y envío.`
     );
 
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${mensaje}`;
@@ -104,13 +104,13 @@ export default function CartDrawer() {
                           {item.nombre}
                         </p>
                         <p className="text-gray-500 text-xs mt-1">
-                          {qty} × ${price.toLocaleString()}
+                          {qty} × ${price.toLocaleString("es-CL")}
                         </p>
                       </div>
 
                       <div className="flex flex-col items-end gap-1 shrink-0">
                         <p className="text-sm font-semibold">
-                          ${(price * qty).toLocaleString()}
+                          ${(price * qty).toLocaleString("es-CL")}
                         </p>
                         <button
                           onClick={() => handleRemove(item.id)}
@@ -157,7 +157,7 @@ export default function CartDrawer() {
                       </div>
 
                       <span className="text-xs text-gray-500">
-                        Subtotal: ${(price * qty).toLocaleString()}
+                        Subtotal: ${(price * qty).toLocaleString("es-CL")}
                       </span>
                     </div>
                   </div>
@@ -170,7 +170,7 @@ export default function CartDrawer() {
             <div className="mt-4 border-t pt-4 space-y-2">
               <div className="flex justify-between font-semibold text-pink-700">
                 <span>Total:</span>
-                <span>${total.toLocaleString()}</span>
+                <span>${total.toLocaleString("es-CL")}</span>
               </div>
 
               <button
