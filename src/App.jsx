@@ -271,7 +271,7 @@ function App() {
 
       {/* Categorías */}
       <section id="categorias" className="bg-rose-50 scroll-mt-28">
-        <div className="max-w-7xl mx-auto px-6 text-center pt-6 pb-6">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 text-center pt-6 pb-6">
           <h2 className="text-3xl font-extrabold text-pink-700 mb-6 tracking-tighter">
             🌿 Nuestros Productos 🌿
           </h2>
