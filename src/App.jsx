@@ -82,13 +82,13 @@ function App() {
       keywords:
         "recuerdos baby shower, regalos baby shower, jabones baby shower, jabones personalizados, recuerdos bebé, souvenirs baby shower",
     },
-    Bautizo: {
+    Religiosos: {
       title:
-        "Recuerdos para Bautizo | Jabones Personalizados Artesanales | Jabones Burbujas Naturales",
+        "Recuerdos Religiosos | Bautizo, Confirmación y Primera Comunión | Jabones Burbujas Naturales",
       description:
-        "Recuerdos delicados y elegantes para bautizos: jabones naturales hechos a mano con amor, perfectos para regalar a tus invitados.",
+        "Recuerdos delicados y elegantes para celebraciones religiosas: jabones naturales hechos a mano con amor, perfectos para regalar a tus invitados.",
       keywords:
-        "recuerdos bautizo, jabones bautizo, regalos bautizo, souvenirs bautizo, jabones personalizados, jabones naturales",
+        "recuerdos religiosos, recuerdos bautizo, recuerdos primera comunión, recuerdos confirmación, jabones personalizados, jabones naturales",
     },
     Cumpleaños: {
       title:
@@ -115,11 +115,9 @@ function App() {
     "Matrimonio",
     "Despedida Soltera",
     "Baby Shower",
-    "Bautizo",
+    "Religiosos",
     "Cumpleaños",
     "Graduacion",
-    "Confirmacion",
-    "Primera Comunion",
   ];
 
   const productosFiltrados =
