@@ -76,7 +76,7 @@ const productos = [
     { id: 30, nombre: "Jabón de Naranja", precio: 4200, imagen: "/31.jpg", categoria: "Graduacion", descripcion: "Un toque cítrico que energiza el inicio profesional. Este jabón de naranja es un recuerdo vibrante para una graduación memorable." },
 
     // --- 15 Años (Elegancia y Celebración) ---
-    { id: 41, nombre: "Jabón corazon", precio: 4700, imagen: "/63.png", categoria: "15 Anos", descripcion: "Un recuerdo delicado y elegante para celebrar los 15 años, hecho a mano con ingredientes naturales." },
+    { id: 41, nombre: "Vestido", precio: 4700, imagen: "/15-anos-1.webp", categoria: "15 Anos", descripcion: "Un recuerdo delicado y elegante para celebrar los 15 años, hecho a mano con ingredientes naturales." },
     { id: 42, nombre: "Jabón de Almendra", precio: 4100, imagen: "/24.jpg", categoria: "15 Anos", descripcion: "Fragancia dulce y suave, un detalle ideal para agradecer a los invitados de una quinceañera." },
     { id: 43, nombre: "Jabón de Rosa Mosqueta", precio: 4700, imagen: "/57.png", categoria: "15 Anos", descripcion: "Un recuerdo sofisticado para una noche especial, con aroma delicado y presentación elegante." },
 
