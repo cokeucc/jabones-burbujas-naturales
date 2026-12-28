@@ -75,6 +75,15 @@ const productos = [
     { id: 29, nombre: "Jabón de Miel", precio: 4400, imagen: "/32.jpg", categoria: "Graduacion", descripcion: "Regalo de prosperidad y buen augurio. El jabón de miel es un recuerdo natural para graduación que desea un futuro dulce y exitoso." },
     { id: 30, nombre: "Jabón de Naranja", precio: 4200, imagen: "/31.jpg", categoria: "Graduacion", descripcion: "Un toque cítrico que energiza el inicio profesional. Este jabón de naranja es un recuerdo vibrante para una graduación memorable." },
 
+    // --- 15 Años (Elegancia y Celebración) ---
+    { id: 41, nombre: "Jabón corazon", precio: 4700, imagen: "/63.png", categoria: "15 Anos", descripcion: "Un recuerdo delicado y elegante para celebrar los 15 años, hecho a mano con ingredientes naturales." },
+    { id: 42, nombre: "Jabón de Almendra", precio: 4100, imagen: "/24.jpg", categoria: "15 Anos", descripcion: "Fragancia dulce y suave, un detalle ideal para agradecer a los invitados de una quinceañera." },
+    { id: 43, nombre: "Jabón de Rosa Mosqueta", precio: 4700, imagen: "/57.png", categoria: "15 Anos", descripcion: "Un recuerdo sofisticado para una noche especial, con aroma delicado y presentación elegante." },
+
+    // --- Cristales Aromáticos ---
+    { id: 44, nombre: "Cristal aromático Lavanda", precio: 3500, imagen: "/3.jpg", categoria: "Cristales Aromaticos", descripcion: "Cristales aromáticos con fragancia relajante de lavanda para perfumar tus espacios." },
+    { id: 45, nombre: "Cristal aromático Naranja", precio: 3500, imagen: "/5.jpg", categoria: "Cristales Aromaticos", descripcion: "Un toque cítrico y fresco para tu hogar, hecho a mano y de aroma duradero." },
+    { id: 46, nombre: "Cristal aromático Miel", precio: 3800, imagen: "/4.jpg", categoria: "Cristales Aromaticos", descripcion: "Aroma dulce y cálido en cristales perfumados, ideales para regalar." },
 
 ];
 

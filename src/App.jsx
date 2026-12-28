@@ -106,6 +106,22 @@ function App() {
       keywords:
         "recuerdos graduación, jabones graduación, regalos graduación, jabones personalizados, recuerdos evento, jabones Chile",
     },
+    "15 Anos": {
+      title:
+        "Recuerdos para 15 Años | Jabones Artesanales Personalizados | Jabones Burbujas Naturales",
+      description:
+        "Recuerdos únicos para quinceañeras: jabones artesanales personalizados con fragancias naturales y diseños elegantes para tus invitados.",
+      keywords:
+        "recuerdos 15 años, recuerdos quinceañera, jabones 15 años, souvenirs quince años, jabones personalizados, jabones naturales",
+    },
+    "Cristales Aromaticos": {
+      title:
+        "Cristales Aromáticos | Aromas Naturales para tu Hogar | Jabones Burbujas Naturales",
+      description:
+        "Cristales aromáticos hechos a mano para perfumar tus espacios y regalar. Fragancias naturales y presentaciones delicadas.",
+      keywords:
+        "cristales aromaticos, aromatizante hogar, cristales perfumados, regalos aromaticos, aromas naturales",
+    },
   };
 
   const currentSEO = seoData[categoriaSeleccionada] || seoData.Todos;
@@ -118,6 +134,8 @@ function App() {
     "Religiosos",
     "Cumpleaños",
     "Graduacion",
+    "15 Anos",
+    "Cristales Aromaticos",
   ];
 
   const productosFiltrados =
